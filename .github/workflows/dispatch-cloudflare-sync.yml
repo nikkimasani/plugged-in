@@ -1,0 +1,29 @@
+name: Dispatch Cloudflare shared-code sync
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  dispatch:
+    runs-on: ubuntu-latest
+    env:
+      SYNC_REPO_TOKEN: ${{ secrets.SYNC_REPO_TOKEN }}
+    steps:
+      - name: Dispatch the Cloudflare mirror
+        run: |
+          if [ -z "$SYNC_REPO_TOKEN" ]; then
+            echo "::warning::Automatic Cloudflare sync is not enabled yet. Add SYNC_REPO_TOKEN as an Actions secret in both Plugged In repositories."
+            exit 0
+          fi
+          curl --fail --silent --show-error \
+            --request POST \
+            --header "Accept: application/vnd.github+json" \
+            --header "Authorization: Bearer $SYNC_REPO_TOKEN" \
+            --header "X-GitHub-Api-Version: 2022-11-28" \
+            https://api.github.com/repos/nikkimasani/plugged-in-cloudflare/dispatches \
+            --data "{\"event_type\":\"plugged-in-source-updated\",\"client_payload\":{\"source_sha\":\"$GITHUB_SHA\"}}"

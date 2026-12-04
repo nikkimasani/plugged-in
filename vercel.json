@@ -1,0 +1,13 @@
+{
+  "functions": {
+    "api/[route].js": { "maxDuration": 300 }
+  },
+  "crons": [
+    { "path": "/api/build?mode=full", "schedule": "0 9 * * *" },
+    { "path": "/api/build?mode=topup", "schedule": "45 10 * * *" }
+  ],
+  "headers": [
+    { "source": "/", "headers": [{ "key": "Cache-Control", "value": "no-store, max-age=0" }] },
+    { "source": "/(app.js|app.css|sw.js|manifest.webmanifest)", "headers": [{ "key": "Cache-Control", "value": "no-cache" }] }
+  ]
+}
