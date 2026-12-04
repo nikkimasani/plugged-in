@@ -1,6 +1,6 @@
 {
   "functions": {
-    "api/[route].js": { "maxDuration": 800 }
+    "api/[route].js": { "maxDuration": 800, "includeFiles": "assets/**" }
   },
   "crons": [
     { "path": "/api/build?mode=full", "schedule": "0 9 * * *" },
