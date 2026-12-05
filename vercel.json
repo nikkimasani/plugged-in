@@ -5,6 +5,7 @@
   "crons": [
     { "path": "/api/build?mode=full", "schedule": "15 8 * * *" },
     { "path": "/api/watchdog", "schedule": "40 9 * * *" },
+    { "path": "/api/morning", "schedule": "0,20,40 9-12 * * *" },
     { "path": "/api/build?mode=topup", "schedule": "45 10 * * *" }
   ],
   "headers": [
