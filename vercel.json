@@ -1,6 +1,6 @@
 {
   "functions": {
-    "api/[route].js": { "maxDuration": 800, "includeFiles": "assets/**" }
+    "api/[route].js": { "maxDuration": 800, "includeFiles": "{assets/**,icons/art/**,icons/podcast-cover.jpg}" }
   },
   "crons": [
     { "path": "/api/build?mode=full", "schedule": "15 8 * * *" },
