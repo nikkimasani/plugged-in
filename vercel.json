@@ -50,7 +50,7 @@
       ]
     },
     {
-      "source": "/(app.js|app.css|sw.js|manifest.webmanifest)",
+      "source": "/(app.js|experience.js|app.css|sw.js|manifest.webmanifest)",
       "headers": [
         {
           "key": "Cache-Control",
