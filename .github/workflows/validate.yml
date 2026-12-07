@@ -19,3 +19,7 @@ jobs:
           node --check app.js
           node --check sw.js
           for f in lib/*.js lib/handlers/*.js "api/[route].js"; do node --check "$f"; done
+      - name: Run regression tests
+        run: |
+          npm ci --no-audit --no-fund
+          npm test

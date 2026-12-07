@@ -27,6 +27,10 @@
       "schedule": "0,20,40 9-12 * * *"
     },
     {
+      "path": "/api/morning?traffic=1",
+      "schedule": "15,20,25,30 11,12 * * 1-5"
+    },
+    {
       "path": "/api/build?mode=topup",
       "schedule": "45 10 * * *"
     },
