@@ -2,7 +2,7 @@
   "functions": {
     "api/[route].js": {
       "maxDuration": 800,
-      "includeFiles": "{assets/**,icons/art/**,icons/podcast-cover.jpg}"
+      "includeFiles": "{assets/**,icons/art/**,icons/podcast-cover.jpg,data/restore/**}"
     }
   },
   "crons": [
