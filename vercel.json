@@ -8,11 +8,11 @@
   "crons": [
     {
       "path": "/api/build?mode=full",
-      "schedule": "0 9 * * *"
+      "schedule": "45 8 * * *"
     },
     {
       "path": "/api/build?mode=record",
-      "schedule": "15,30,45 9 * * *"
+      "schedule": "0,15,30,45 9 * * *"
     },
     {
       "path": "/api/build?mode=record",
